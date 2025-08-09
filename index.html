@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>KINDFULL CRYSTAL · Live Pricing</title>
+  <meta name="theme-color" content="#0b1b3b">
+  <style>
+    :root{
+      --bg:#0b1b3b;
+      --bg2:#0f254f;
+      --card:#112a5c;
+      --text:#e6ecff;
+      --muted:#b8c1d9;
+      --accent:#7aa2ff;
+      --warn:#ffcf5a;
+      --ok:#6ee7b7;
+      --border: rgba(255,255,255,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{ margin:0; padding:0; background:var(--bg); color:var(--text);
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      line-height:1.4;}
+    .wrap{ max-width: 580px; margin: 0 auto; padding: 20px 16px 40px; }
+    header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin: 8px 0 16px; }
+    .logo{ display:flex; align-items:center; gap:12px; }
+    .logo-badge{ width:44px; height:44px; border-radius:12px; background: linear-gradient(135deg,#1d3d7a,#6a8bff);
+      display:grid; place-items:center; font-weight:800; letter-spacing:0.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    .logo-badge span{font-size:12px}
+    .brand h1{ margin:0; font-size:16px; letter-spacing:0.3px; font-weight:800;}
+    .brand .sub{font-size:12px; color:var(--muted); margin-top:2px}
+    .lang{ display:flex; gap:8px; align-items:center; }
+    .lang button{ background:transparent; border:1px solid var(--border); color:var(--text);
+      padding:6px 10px; border-radius:10px; cursor:pointer; }
+    .lang button.active{ border-color: var(--accent); box-shadow:0 0 0 2px rgba(122,162,255,0.2) inset}
+    .ribbon{ font-size:12px; color:#0b1b3b; background:var(--warn); padding:4px 10px; border-radius:999px; font-weight:800 }
+    .card{ background: linear-gradient(180deg, var(--card), var(--bg2)); border:1px solid var(--border);
+      border-radius:18px; padding:16px; margin:16px 0; box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .hint{ font-size:12px; color:var(--muted); margin-bottom:6px }
+    .history{ font-size:13px; color:var(--muted); background: rgba(255,255,255,0.04);
+      border:1px dashed var(--border); padding:8px 10px; border-radius:12px; margin-bottom:10px; }
+    .row{ display:flex; gap:12px; }
+    .field{ flex:1; display:flex; flex-direction:column; gap:6px; }
+    label{font-size:13px; color:var(--muted)}
+    input[type="number"]{ width:100%; font-size:24px; padding:14px 14px; border-radius:14px;
+      border:1px solid var(--border); background: rgba(255,255,255,0.06); color:var(--text); outline:none; }
+    input::placeholder{ color: rgba(230,236,255,0.4) }
+    .result{ display:flex; align-items:baseline; gap:10px; margin-top:8px; flex-wrap:wrap; }
+    .price{ font-size:36px; font-weight:900; letter-spacing:0.5px; background: linear-gradient(90deg,#c6d4ff,#ffffff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .badge{ font-size:12px; color:#0b1b3b; background:var(--ok); padding:4px 8px; border-radius:999px; font-weight:700 }
+    .actions{ display:flex; gap:10px; margin-top:12px; }
+    .btn{ flex:1; padding:12px 14px; border-radius:12px; border:none; cursor:pointer; font-weight:700; }
+    .btn.clear{ background:#1d2d5a; color:var(--text); border:1px solid var(--border) }
+    table{ width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    th, td{ padding:10px 8px; border-bottom:1px solid var(--border) }
+    th{ text-align:left; color:var(--muted); background: rgba(255,255,255,0.03) }
+    tr:last-child td{ border-bottom:none }
+    tbody tr:nth-child(odd){background: rgba(255,255,255,0.03)}
+    tbody tr:nth-child(even){background: rgba(255,255,255,0.01)}
+    footer{ margin-top:18px; font-size:12px; color:var(--muted) }
+    .small{font-size:12px; color:var(--muted)}
+    .center{ text-align:center }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="logo-badge"><span>KC</span></div>
+        <div class="brand">
+          <h1>KINDFULL CRYSTAL</h1>
+          <div class="sub">TikTok / IG Live · Pricing Calculator</div>
+        </div>
+      </div>
+      <div class="lang">
+        <span class="ribbon">满 $100 美金包邮（营销规则）</span>
+      </div>
+    </header>
+
+    <div class="history" id="history">
+      最近一次：成本 ¥—，产品净重 — kg → 售价 $—
+    </div>
+
+    <div class="card">
+      <div class="hint">输入成本（人民币）与产品净重（kg），系统计算包邮售价（含独立站+提现6%扣费；运费按统一单价USD/kg计入售价）。</div>
+      <div class="row">
+        <div class="field">
+          <label for="cost">成本（CNY）</label>
+          <input id="cost" type="number" placeholder="例如 180" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label for="kg">产品净重（kg）</label>
+          <input id="kg" type="number" placeholder="例如 2.8" min="0" step="0.01">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="price" id="price">$—</div>
+        <div id="badge" class="badge" style="display:none">含运费</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn clear" id="clearBtn">一键清零</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hint">
+        <span style="font-weight:800;">【满 $100 美金包邮（营销规则）】</span><br/>
+        以下为 <b>普通雕刻品（球 / 柱 / 把玩 / 爱心等）</b> 的 <b>参考运费单价</b>，按 <b>成本CNY</b> 划分 → <b>USD/kg</b>；仅用于直播讲解与助理参考，<u>不参与计算</u>。
+      </div>
+      <table>
+        <thead>
+          <tr><th>成本区间（CNY）</th><th>定价参考（USD/kg）</th></tr>
+        </thead>
+        <tbody id="rateRows"></tbody>
+      </table>
+      <div class="small" style="margin-top:8px;">
+        温馨提示：所有最终售价均已包含运费与 6% 平台/提现扣费；此表为新人/助理快速对标所用。<br/>参考口径：运费 = 净重 × 1.3 × 15 USD/kg（已含包装系数）。
+      </div>
+    </div>
+
+    <footer class="center small">
+      <div>© <span id="year"></span> KINDFULL CRYSTAL · 直播专用定价工具（离线可用）</div>
+    </footer>
+  </div>
+
+<script>
+const CONFIG = {
+  exchange: 6,
+  profitMult: 1.5,
+  feeRate: 0.06,
+  shippingFlatUSDPerKg: 15,
+  referenceBandsCNY: [
+    {min:0, max:50, rate:27},
+    {min:51, max:90, rate:43},
+    {min:91, max:120, rate:48},
+    {min:121, max:150, rate:54},
+    {min:151, max:180, rate:59},
+    {min:181, max:240, rate:70},
+    {min:241, max:300, rate:86},
+    {min:301, max:360, rate:96},
+    {min:361, max:420, rate:107},
+    {min:421, max:480, rate:123},
+    {min:481, max:540, rate:139},
+    {min:541, max:600, rate:149}
+  ]
+};
+
+function ceilInt(x){ return Math.ceil(x); }
+
+function compute(){
+  const cost = parseFloat(document.getElementById('cost').value);
+  const kg   = parseFloat(document.getElementById('kg').value);
+  if(!isFinite(cost) || cost <= 0){ document.getElementById('price').textContent='$—'; document.getElementById('badge').style.display='none'; return; }
+  const baseUSD = (cost / CONFIG.exchange) * CONFIG.profitMult;
+  const shipUSD = (isFinite(kg) && kg > 0) ? (kg * 1.3 * CONFIG.shippingFlatUSDPerKg) : 0;
+  const gross = (baseUSD + shipUSD) / (1 - CONFIG.feeRate);
+  const finalPrice = ceilInt(gross);
+  document.getElementById('price').textContent = `$${finalPrice}`;
+  document.getElementById('badge').style.display='inline-block';
+  localStorage.setItem('kfc_live_history', JSON.stringify({cost, kg: isFinite(kg)?kg:0, price: finalPrice}));
+  renderHistory();
+}
+
+function renderHistory(){
+  const h = localStorage.getItem('kfc_live_history');
+  const el = document.getElementById('history');
+  if(!h){ el.textContent = "最近一次：成本 ¥—，产品净重 — kg → 售价 $—"; return; }
+  try{
+    const {cost, kg, price} = JSON.parse(h);
+    el.textContent = `最近一次：成本 ¥${cost}，重量 ${kg} kg → 售价 $${price}`;
+  }catch(e){
+    el.textContent = "最近一次：成本 ¥—，产品净重 — kg → 售价 $—";
+  }
+}
+
+function renderTable(){
+  const tbody = document.getElementById('rateRows');
+  tbody.innerHTML='';
+  for(const b of CONFIG.referenceBandsCNY){
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent = `${b.min} – ${b.max}`;
+    const td2 = document.createElement('td'); td2.textContent = `$${b.rate}`;
+    tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+  }
+}
+
+document.getElementById('cost').addEventListener('input', compute);
+document.getElementById('kg').addEventListener('input', compute);
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  document.getElementById('cost').value='';
+  document.getElementById('kg').value='';
+  document.getElementById('price').textContent='$—';
+  document.getElementById('badge').style.display='none';
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+renderTable();
+renderHistory();
+</script>
+</body>
+</html>
